@@ -1,0 +1,26 @@
+.pop{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fdi .25s both}
+.pop[hidden]{display:none}
+@keyframes fdi{from{opacity:0}}
+.pbox{--c:var(--y);position:relative;width:100%;max-height:88vh;overflow:auto;border-radius:26px;padding:2rem;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--bg)),var(--bg) 55%);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);box-shadow:0 40px 100px -30px var(--c);animation:ppi .35s both}
+@keyframes ppi{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.pbox.s{max-width:460px}.pbox.m{max-width:640px}.pbox.l{max-width:860px}
+.pbox small{color:var(--c);font-weight:800}
+.pbox h3{font-size:clamp(1.5rem,3.5vw,2.1rem);margin:.3rem 2.5rem .4rem 0}
+.pbox .ps{font-weight:700;margin-bottom:1rem;color:var(--fg)}
+.pbox p{color:var(--mut);margin-bottom:.8rem}
+.pbox ul{padding-left:1.2rem;color:var(--mut);display:grid;gap:.5rem;margin:.6rem 0 1rem}
+.kp{display:flex;flex-wrap:wrap;gap:1.2rem 2.2rem;margin:1rem 0}
+.kp b{display:block;font-size:2rem;color:var(--c);line-height:1.1}.kp span{color:var(--mut);font-size:.85rem}
+.bars{display:grid;gap:.35rem;margin:1rem 0}
+.br{display:grid;grid-template-columns:minmax(90px,170px) 1fr 62px;gap:.6rem;align-items:center;font-size:.8rem}
+.br i{height:.7rem;border-radius:99px;background:var(--c);width:var(--w);min-width:6px;animation:fl .9s var(--d) ease both}
+.br em{font-style:normal;font-weight:800;text-align:right}
+.br:last-child i{background:var(--gy);box-shadow:0 0 14px var(--c)}
+.rw{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+.rw td{padding:.55rem .3rem;border-bottom:1px solid var(--bd)}.rw td:last-child{text-align:right;font-weight:800;color:var(--c)}
+.tg{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.tg span{padding:.2rem .7rem;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);font-size:.78rem;font-weight:700}
+.xx{position:absolute;top:1rem;right:1rem;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--bd);background:var(--cardbg);color:var(--fg);font-size:1.3rem;cursor:pointer}
+.xx:hover{background:var(--gy);color:#111}
+@media (max-width:640px){.pop{align-items:end;padding:0}.pbox{border-radius:26px 26px 0 0;max-height:92vh;padding:1.6rem}.br{grid-template-columns:92px 1fr 54px}}
+

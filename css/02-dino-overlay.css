@@ -1,0 +1,32 @@
+.lock{overflow:hidden}
+#off{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--gbg);color:var(--ob);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;padding:max(env(safe-area-inset-top,0px),1rem) 1rem max(env(safe-area-inset-bottom,0px),1rem)}
+#off.gone{display:none}
+#off .col{width:min(720px,100%);margin:0 auto;padding-top:9vh}
+#off .ot{font-size:1.5rem;font-weight:600;color:var(--ot);margin:1.4rem 0 .6rem}
+#off ul{padding-left:1.4rem;margin:.4rem 0}
+#off .ol{color:var(--ol);text-decoration:none}
+#off .oc{font-size:.75rem;margin-top:1.2rem}
+#off .oh{font-size:.85rem;margin-top:.7rem}
+#off .skip{display:block;margin:0 0 .6rem auto;background:none;border:0;color:var(--ob);font:inherit;font-size:.8rem;opacity:.7;cursor:pointer;text-decoration:underline}
+.fl{outline:4px solid var(--acc);outline-offset:6px}
+#off .oprow{display:flex;justify-content:flex-end;gap:1.2rem;margin:0 0 .6rem}
+#off .oprow .skip{margin:0}
+/* Lista de proyectos con el aspecto de la pantalla "sin conexión" */
+#offp{display:none}
+#off.proj #offp{display:block}
+#off.proj .col>:not(#offp):not(#game){display:none!important}
+#off.proj .col{padding-top:3vh}
+#off.proj #game{pointer-events:none;display:block;margin:0;object-fit:cover;object-position:left bottom}
+#off.proj #offp .ot{margin:.9rem 0 .4rem}
+#offp ul{margin:.5rem 0 0}
+#offp li{margin:0 0 .6rem}
+#offp .ol{font-size:1.05rem}
+#offp .ol:hover{text-decoration:underline}
+#offp .pd{display:block;font-size:.85rem;line-height:1.4;opacity:.85}
+#offp .pb{margin-top:.4rem;background:var(--ol);color:var(--gbg);border:0;border-radius:4px;padding:.6rem 1.4rem;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer}
+#offp .pb:hover{filter:brightness(1.12)}
+#offp .prow{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem}
+#offp .prow .pb{margin-top:0}
+#offp .pbh{background:transparent;color:var(--ol);border:1px solid #5f6368}
+#offp .pbh:hover{background:rgba(138,180,248,.12);filter:none}
+#offp .oc{margin-top:.9rem}

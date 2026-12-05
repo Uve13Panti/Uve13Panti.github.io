@@ -1,0 +1,19 @@
+/* ===== Pérdida de señal al entrar en Projects ===== */
+#nl{display:inline-flex;align-items:center;gap:.4rem}
+.ns{width:1.15em;height:1em;overflow:visible}
+.ns path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.ns .a{opacity:.4}.ns circle{fill:currentColor;opacity:.4}.ns .sl{stroke:#ff5a5f}
+.nsp{display:none;width:.8em;height:.8em;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:nsspin .7s linear infinite}
+#nl.run .nsp{display:inline-block}#nl.run circle{opacity:1}
+@keyframes nsspin{to{transform:rotate(360deg)}}
+#nl.run .a3{animation:ns3 2.4s both}#nl.run .a2{animation:ns2 2.4s both}#nl.run .a1{animation:ns1 2.4s both}#nl.run .sl{animation:nsx 2.4s both}
+@keyframes ns3{0%,16%{opacity:1}19%{opacity:.3}22%{opacity:.8}26%,100%{opacity:.18}}
+@keyframes ns2{0%,36%{opacity:1}39%{opacity:.3}42%{opacity:.8}46%,100%{opacity:.18}}
+@keyframes ns1{0%,56%{opacity:1}59%{opacity:.3}62%{opacity:.8}66%,100%{opacity:.18}}
+@keyframes nsx{0%,70%{opacity:0}76%,100%{opacity:1}}
+#ldb{position:fixed;top:0;left:0;height:3px;width:0;opacity:0;background:var(--y,#fbbf24);z-index:30;box-shadow:0 0 10px var(--y,#fbbf24)}
+#ldt{position:fixed;left:50%;bottom:calc(2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;z-index:30;display:flex;align-items:center;gap:.7rem;padding:.7rem 1.3rem;border-radius:999px;background:rgba(20,20,28,.94);color:#fff;border:1px solid rgba(255,255,255,.2);font-weight:600;pointer-events:none;transition:opacity .25s,transform .25s}
+#ldt.on{opacity:1;transform:translate(-50%,0)}
+.ldsp{width:1rem;height:1rem;border:2.5px solid #fff;border-top-color:transparent;border-radius:50%;animation:nsspin .7s linear infinite}
+#ldt.fail .ldsp{animation:none;border-color:#ff5a5f;border-radius:3px;transform:rotate(45deg) scale(.7);border-top-color:#ff5a5f}
+#blk{position:fixed;inset:0;z-index:25;background:var(--gbg,#fff);display:none}#blk.on{display:block}
