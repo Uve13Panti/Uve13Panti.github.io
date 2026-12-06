@@ -116,3 +116,10 @@ body.onp .tlw{overflow:visible;cursor:auto;-webkit-mask-image:none;mask-image:no
 .vnow{display:flex;align-items:center;gap:.6rem;min-height:22px;color:var(--hl);font-weight:800}
 .vnow i{position:absolute;left:calc(-1.2rem - 10px);width:22px;height:22px;border-radius:50%;border:3px solid var(--hl);animation:pls 1.6s ease-out infinite}
 }
+/* ===== Modo claro: más contraste y letra más legible en la Trayectoria (el modo oscuro no cambia) ===== */
+:root[data-theme="light"] .yb{border-left-color:color-mix(in srgb,var(--fg) 12%,transparent)}
+:root[data-theme="light"] .yb.o{background:color-mix(in srgb,var(--fg) 2%,transparent)}
+:root[data-theme="light"] .lab{width:max-content;max-width:calc(var(--lw) + 1.4em + 3px);padding-right:.5em;background:color-mix(in srgb,var(--bg) 93%,transparent)}
+:root[data-theme="light"] .lab p,:root[data-theme="light"] .pe p,:root[data-theme="light"] .vn p,:root[data-theme="light"] .ch small{color:color-mix(in srgb,var(--fg) 88%,var(--bg))}
+:root[data-theme="light"] .lab b,:root[data-theme="light"] .cl h5,:root[data-theme="light"] .ch em,:root[data-theme="light"] .vn b,:root[data-theme="light"] .vc h5{color:color-mix(in srgb,var(--c) 62%,#000)}
+:root[data-theme="light"] .lgd{color:color-mix(in srgb,var(--fg) 82%,var(--bg))}

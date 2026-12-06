@@ -113,3 +113,9 @@ addEventListener("hashchange",()=>menu(false));
 document.addEventListener("pointerdown",e=>{if(!nvb.contains(e.target))menu(false)});
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 addEventListener("resize",()=>{if(innerWidth>1000)menu(false)});
+/* Flechas del carrusel de 3 fotos (Sobre mí, móvil/tablet) */
+const b1=$("#b1"),b1p=$("#b1p"),b1n=$("#b1n");
+function b1Upd(){b1p.disabled=b1.scrollLeft<8;b1n.disabled=b1.scrollLeft>b1.scrollWidth-b1.clientWidth-8}
+function b1Go(d){const f=b1.firstElementChild;b1.scrollBy({left:d*(f?f.getBoundingClientRect().width+3:b1.clientWidth*.8),behavior:"smooth"})}
+b1p.onclick=()=>b1Go(-1);b1n.onclick=()=>b1Go(1);b1.addEventListener("scroll",b1Upd,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(b1Upd).observe(b1);b1Upd();

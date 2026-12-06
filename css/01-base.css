@@ -179,3 +179,11 @@ header.nav nav a.on{color:var(--fg);background:var(--cardbg)}
 header.nav nav a.nlc{display:block;margin-top:.4rem;text-align:center;font-weight:800;background:var(--gy);color:#111}
 header.nav nav a.nlc:hover,header.nav nav a.nlc.on{background:var(--gy);color:#111}
 }
+
+/* ===== Sobre mí · flechas del carrusel de 3 fotos (solo móvil y tablet, ≤860px) ===== */
+.ab-trw{position:relative}
+.abn{display:none;position:absolute;top:50%;translate:0 -50%;z-index:3;width:3rem;height:3rem;padding:0;border:0;border-radius:50%;background:var(--gy);color:#111;font-size:1.1rem;line-height:1;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45);transition:opacity .2s}
+.abn.l{left:calc(50% - 50vw + .8rem)}
+.abn.r{right:calc(50% - 50vw + .8rem);animation:nudge 1.8s ease-in-out infinite}
+.abn:disabled{opacity:0;pointer-events:none;animation:none}
+@media (max-width:860px){.abn{display:grid;place-items:center}}
