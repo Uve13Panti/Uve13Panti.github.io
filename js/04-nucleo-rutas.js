@@ -45,8 +45,26 @@ function renderSkills(){
 let ZS=1,ANC=[],LW=400;
 const px=x=>{let p=T0,s=0;for(const[e,r]of SEG){const q=Math.min(x,e);if(q>p){s+=(q-p)*r;p=q}if(x<=e)break}return Math.round(X0+s*PPY)};
 const yr=xp=>{let s=(xp-X0)/PPY,p=T0;for(const[e,r]of SEG){const c=(e-p)*r;if(s<=c||e>1e8)return p+s/r;s-=c;p=e}};
+const VM=()=>matchMedia("(max-width:700px),(max-height:520px)").matches;/* vista vertical de la Trayectoria: móvil (y móvil en horizontal) */
+const chipsH=(s,es,cl)=>{const fm=n=>n.toLocaleString(es?"es-ES":"en-US",{minimumFractionDigits:1});return s.split(";").map(r=>{const a=r.split("|"),n=PU[a[0]];return `<button class="ch${a[2]?" mh":""}${n?" hn":""}" data-k="${a[0].replace(/"/g,"&quot;")}" data-g="${a[1]||""}" data-cl="${cl}">${t(SN[a[0]]||[a[0],a[0]])}${a[1]?` <em>${fm(+a[1])}</em>`:""}${a[2]?` <b class="st" title="${es?"Matrícula de Honor":"Honours distinction"}">★</b>`:""}</button>`}).join("")};
+function pathM(){/* Trayectoria vertical: una tarjeta por hito, ordenadas por fecha */
+ const es=L==="es",fi=n=>`images/trayectoria/${n}.webp`,N=[];
+ PA.forEach(p=>N.push({k:0,x:p[0],t:"p",d:p}));PT.forEach(q=>N.push({k:1,x:q[0],t:"e",d:q}));CL.forEach(c=>N.push({k:2,x:c[0],t:"c",d:c}));N.push({k:1.5,x:NOW,t:"n"});
+ N.sort((a,b)=>a.x-b.x||a.k-b.k);
+ const pic=m=>{const al=t(m.alt),c=`--c:var(--${m.c})`;
+  if(!m.photo)return `<figure class="vim vl" style="${c}"><img class="vb" src="${fi(m.logo)}" alt="${al}" decoding="async" draggable="false"></figure>`;
+  return `<figure class="vim" style="${c}"><img class="vp" src="${fi(m.photo)}" alt="${al}" loading="lazy" decoding="async" draggable="false"${m.pos?` style="object-position:${m.pos}"`:""}>${m.logo?`<img class="vb" src="${fi(m.logo)}" alt="" decoding="async" draggable="false">`:""}</figure>`};
+ return `<div class="vt">`+N.map(n=>{
+  if(n.t==="n")return `<div class="vnow"><i></i><span>${es?"Ahora":"Now"}</span></div>`;
+  const d=n.d;
+  if(n.t==="c")return `<div class="vc${d[5]?" fut":""}" style="--c:var(--${d[2]})"><h5>${t(d[3])}</h5><div class="chs">${chipsH(d[4],es,t(d[3]))}</div></div>`;
+  const ims=IM.filter(m=>Math.abs(m.y-n.x)<1e-6).map(pic).join(""),im=ims?`<div class="vims">${ims}</div>`:"";
+  return n.t==="p"?`<article class="vn${d[7]?" cur":""}" style="--c:var(--${d[2]})"><span class="pill">${t(d[6])}</span><h3>${t(d[3])}</h3><b>${t(d[4])}</b><p>${t(d[5])}</p>${im}</article>`
+   :`<article class="vn${d[5]?" fut":""}" style="--c:var(--${d[1]})"><span class="pill">${t(d[2])}</span><h3>${t(d[3])}</h3><p>${t(d[4])}</p>${im}</article>`}).join("")+`</div>`}
 function renderPath(){
- tlw=$("#tlw");const vw=tlw.clientWidth||innerWidth,es=L==="es";ZS=1;PPY=Math.max(vw/2.4,480);LW=Math.round(Math.min(400,PPY*.72-30));
+ tlw=$("#tlw");const wm=$("#world"),vm=VM();wm.className=vm?"world vm":"world";
+ if(vm){wm.style.width="";wm.innerHTML=pathM();$$(".ch.hn").forEach(b=>b.onclick=()=>openPop(b.dataset.k,b.dataset.g,b.dataset.cl));tlUpd();return}
+const vw=tlw.clientWidth||innerWidth,es=L==="es";ZS=1;PPY=Math.max(vw/2.4,480);LW=Math.round(Math.min(400,PPY*.72-30));
  const em=parseFloat(getComputedStyle($("#world")).fontSize)||16;let sp=T0;SEG.forEach(g=>{if(g[2])g[1]=Math.max(1,g[2]*em/((g[0]-sp)*PPY));sp=g[0]});/* tramos con anchura mínima en em */
  const fm=n=>n.toLocaleString(es?"es-ES":"en-US",{minimumFractionDigits:1}),nx=px(NOW);let h=`<i class="ln"></i>`;
  for(let y=T0;y<2022;y++)h+=`<div class="yl ys" style="left:${px(y)}px">${y}</div>`;
@@ -57,7 +75,7 @@ function renderPath(){
  PT.forEach(q=>{const x=px(q[0]),c="--c:var(--"+q[1]+")",ns=PA.map(p=>px(p[0])).filter(a=>a>x+4).sort((a,b)=>a-b)[0],lim=ns?ns+20-x-32:0;
   h+=`<div class="pe${q[5]?" fut":""}" style="left:${x}px;${c}${lim?`;max-width:${lim}px`:""}"><span class="pill">${t(q[2])}</span><h4>${t(q[3])}</h4><p>${t(q[4])}</p></div><i class="stem" style="left:${x}px;${c}"></i><i class="dot" style="left:${x-8}px;${c}"></i>`});
  h+=`<div class="now" style="left:${nx}px"><i></i><span>${es?"Ahora":"Now"}</span></div>`;
- CL.forEach(k=>{h+=`<div class="cl${k[5]?" fut":""}" style="left:${px(k[0])}px;width:${Math.round(PPY*k[1]*.93)}px;--c:var(--${k[2]})"><h5>${t(k[3])}</h5><div class="chs">`+k[4].split(";").map(r=>{const a=r.split("|"),n=PU[a[0]];return `<button class="ch${a[2]?" mh":""}${n?" hn":""}" data-k="${a[0].replace(/"/g,"&quot;")}" data-g="${a[1]||""}" data-cl="${t(k[3])}">${t(SN[a[0]]||[a[0],a[0]])}${a[1]?` <em>${fm(+a[1])}</em>`:""}${a[2]?` <b class="st" title="${es?"Matrícula de Honor":"Honours distinction"}">★</b>`:""}</button>`}).join("")+`</div></div>`});
+ CL.forEach(k=>{h+=`<div class="cl${k[5]?" fut":""}" style="left:${px(k[0])}px;width:${Math.round(PPY*k[1]*.93)}px;--c:var(--${k[2]})"><h5>${t(k[3])}</h5><div class="chs">`+chipsH(k[4],es,t(k[3]))+`</div></div>`});
  const fi=n=>`images/trayectoria/${n}.webp`;
  IM.forEach(m=>{const k=m.photo?(m.logo?"imc":"imo"):"iml",al=t(m.alt),
   ph=m.photo?`<img class="imp" src="${fi(m.photo)}" alt="${al}" loading="lazy" decoding="async" draggable="false"${m.pos?` style="object-position:${m.pos}"`:""}>`:"",
@@ -81,8 +99,17 @@ const tw0=$("#tlw");let dr=0,dx0=0,sl0=0;
 $("#tp").onclick=()=>tlStep(-1);$("#tn").onclick=()=>tlStep(1);tw0.addEventListener("scroll",tlUpd);
 tw0.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"){dr=1;dx0=e.clientX;sl0=tw0.scrollLeft}});
 addEventListener("pointermove",e=>{if(dr)tw0.scrollLeft=sl0-(e.clientX-dx0)});addEventListener("pointerup",()=>dr=0);
-addEventListener("resize",()=>{if(cur==="path")renderPath()});
+let vm0=VM(),vw0=innerWidth;addEventListener("resize",()=>{if(cur!=="path")return;const v=VM(),w=innerWidth;if(v&&vm0&&w===vw0)return;vm0=v;vw0=w;renderPath()});
 addEventListener("keydown",e=>{if(cur==="path"&&off.classList.contains("gone")){if(e.key==="ArrowRight")tlStep(1);if(e.key==="ArrowLeft")tlStep(-1)}});
 function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1600)}
 $$(".cb").forEach(b=>b.onclick=()=>{const v=b.dataset.v,ok=()=>toast(X("copied"));if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>fb());else fb();function fb(){const a=document.createElement("textarea");a.value=v;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();ok()}});
 $("#pg-home").addEventListener("pointermove",e=>{const h=$("#pg-home");h.style.setProperty("--mx",e.clientX-innerWidth/2);h.style.setProperty("--my",e.clientY-innerHeight/2)});
+/* Menú desplegable (móvil/tablet) */
+const nvb=$(".nav"),bgr=$("#burger");
+function menu(o){nvb.classList.toggle("open",o);bgr.setAttribute("aria-expanded",o)}
+bgr.onclick=()=>menu(!nvb.classList.contains("open"));
+$$(".nav nav a").forEach(a=>a.addEventListener("click",()=>menu(false)));
+addEventListener("hashchange",()=>menu(false));
+document.addEventListener("pointerdown",e=>{if(!nvb.contains(e.target))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+addEventListener("resize",()=>{if(innerWidth>1000)menu(false)});
