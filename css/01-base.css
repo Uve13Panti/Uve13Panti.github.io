@@ -187,3 +187,4 @@ header.nav nav a.nlc:hover,header.nav nav a.nlc.on{background:var(--gy);color:#1
 .abn.r{right:calc(50% - 50vw + .8rem);animation:nudge 1.8s ease-in-out infinite}
 .abn:disabled{opacity:0;pointer-events:none;animation:none}
 @media (max-width:860px){.abn{display:grid;place-items:center}}
+.ab-tri{overscroll-behavior-x:contain}
