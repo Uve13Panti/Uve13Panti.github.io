@@ -53,7 +53,10 @@ function openPop(k,g,cl){const d=PU[k];if(!d)return;const es=L==="es",lc=es?"es-
  if(d.v&&d.v[0]==="rows")h+=`<table class="rw">`+d.v[1].map(r=>`<tr><td>${tt(r[0])}</td><td>${tt(r[1])}</td></tr>`).join("")+`</table>`;
  h+=`<div class="tg">`+d.g.map(x=>`<span>${x}</span>`).join("")+`</div>`;
  $("#pbody").innerHTML=h;const b=$("#pbox");b.className="pbox "+(d.s||"m");b.style.setProperty("--c","var(--"+d.c+")");
- $("#pop").hidden=false;document.documentElement.classList.add("lock");b.scrollTop=0;$("#xx").focus()}
-function closePop(){$("#pop").hidden=true;document.documentElement.classList.remove("lock")}
+ $("#pop").hidden=false;lockPage();$("#pbody").scrollTop=0;$("#xx").focus({preventScroll:true})}
+let lkY=0;
+function lockPage(){const b=document.body;if(b.classList.contains("plk"))return;lkY=scrollY;b.style.top=-lkY+"px";b.classList.add("plk");document.documentElement.classList.add("lock")}
+function unlockPage(){const b=document.body,r=document.documentElement;if(!b.classList.contains("plk"))return;b.classList.remove("plk");b.style.top="";r.classList.remove("lock");r.style.scrollBehavior="auto";scrollTo(0,lkY);r.style.scrollBehavior=""}
+function closePop(){$("#pop").hidden=true;unlockPage()}
 $("#xx").onclick=closePop;$("#pop").addEventListener("click",e=>{if(e.target.id==="pop")closePop()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#pop").hidden)closePop()});
