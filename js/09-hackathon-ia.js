@@ -69,7 +69,12 @@ NX:[["Recuperar 10–20 ensayos por paciente con consultas encadenadas y reranki
 ["Normalizar sinónimos con MeSH, probar un modelo mayor para medir el techo y añadir fase y estado de reclutamiento al scoring.","Normalise synonyms with MeSH, try a larger model to measure the ceiling and add phase and recruiting status to the scoring."],
 ["Implementar la tarea opcional de monitorización de cambios en ensayos (T6).","Implement the optional trial-change monitoring task (T6)."]],
 stack:["Python 3.10+","LangGraph","LangChain","Pydantic","LM Studio","Llama 3.1 8B Q6_K","ClinicalTrials.gov API v2","TREC Clinical Trials 2023"],
-soon:["Repositorio, demo y memoria técnica: próximamente.","Repository, demo and technical report: coming soon."],
+soon:["Código y README reproducible en el repositorio de GitHub.","Code and reproducible README in the GitHub repository."],
+gh:["Ver el código en GitHub","See the code on GitHub"],ghu:"https://github.com/Uve13Panti/clinical-trial-screening-agent",
+ph:["Presentando el agente en la final de UAB THE HACK, ante profesionales de Deloitte y compañeros.","Presenting the agent at the UAB THE HACK final, to Deloitte professionals and fellow students."],
+pha:["Nuestro equipo presentando el agente de IA en el hackathon UAB THE HACK","Our team presenting the AI agent at the UAB THE HACK hackathon"],
+vd:["Demo: grabación de pantalla del agente ejecutando el código.","Demo: screen recording of the agent running the code."],
+vdf:["Tu navegador no puede reproducir el vídeo. Descárgalo aquí.","Your browser can’t play the video. Download it here."],
 back:["Otros proyectos","Other projects"],home:["Inicio","Home"]};
 let aiS=["m","m","q","m","q","m"],aiN=0;
 function renderAI(){
@@ -78,14 +83,17 @@ function renderAI(){
  const ci=nn?2:(m===0&&nq>0?1:0),cat=AI.CAT[ci];
  $("#ai-back").textContent=q(AI.back);
  const nd=AI.N[aiN];
- const hr=$("#ai-hero");if(hr.dataset.l!==L){hr.dataset.l=L;hr.innerHTML=`<div class="ai-hero"><div><h1 id="ai-h">${q(AI.title)}</h1><p class="ai-lead">${q(AI.lead)}</p><ul class="ai-chips">${AI.chips.map(c=>`<li>${q(c)}</li>`).join("")}</ul></div>
+ const hr=$("#ai-hero");if(hr.dataset.l!==L){hr.dataset.l=L;hr.innerHTML=`<div class="ai-hero"><div><h1 id="ai-h">${q(AI.title)}</h1><p class="ai-lead">${q(AI.lead)}</p><ul class="ai-chips">${AI.chips.map(c=>`<li>${q(c)}</li>`).join("")}</ul><a class="ai-btn ai-gh" href="${AI.ghu}" target="_blank" rel="noopener">${q(AI.gh)} ↗</a></div>
 <div class="ai-term" aria-hidden="true"><div class="ai-tb"><i></i><i></i><i></i><span>agent.trace — ${q(["ejemplo ilustrativo","illustrative example"])}</span></div><div class="ai-tl">
 <div style="--d:.3"><b>›</b> structure_patient() <em>ok</em></div><div style="--d:1.3"><b>›</b> retrieve_trials() <em>3 NCT</em></div><div style="--d:2.3"><b>›</b> evaluate_eligibility()</div><div style="--d:3.3"><b>›</b> python: score + category</div><div style="--d:4.3" class="cur"><b>›</b> dosier.md <em>✓</em> </div></div></div></div>`}
- $("#ai-body").innerHTML=`<section class="ai-s"><h2>${q(AI.d_t)}</h2><p>${q(AI.d_p)}</p><div class="ai-card"><p class="ai-pat">${q(AI.pat)}</p>
+ const vid=$("#ai-vid");
+ $("#ai-body").innerHTML=`<figure class="ai-card ai-fig ai-ph"><img src="images/llm/20260515-uab-the-hack-007.jpeg" alt="${q(AI.pha)}" loading="lazy" decoding="async"><figcaption>${q(AI.ph)}</figcaption></figure>
+<section class="ai-s"><h2>${q(AI.d_t)}</h2><p>${q(AI.d_p)}</p><div class="ai-card"><p class="ai-pat">${q(AI.pat)}</p>
 ${AI.C.map((c,i)=>`<div class="ai-row"><div><code>${c[0]}</code><small>${q(c[1]?AI.exc:AI.inc)}</small></div><button class="ai-st ${aiS[i]}" data-s="${i}">${q(AI.S[aiS[i]])}</button><span class="ai-q">${aiS[i]==="q"?q(c[2]):"N/A"}</span></div>`).join("")}
 <div class="ai-res" aria-live="polite"><div><div class="ai-sc">${fm(sc,2)}</div><div class="ai-fm">(${m} + ${fm(.5,1)} × ${nq}) / ${tot}</div></div><div class="ai-mt"><i style="width:${sc*100}%;background:${cat[2]}"></i></div><span class="ai-cat" style="background:${cat[2]}">${q(cat)}</span></div>
 <p class="ai-note">${q(AI.fm)}. ${q(AI.dn)}</p></div></section>
 <section class="ai-s"><h2>${q(AI.a_t)}</h2><p>${q(AI.a_p)}</p><div class="ai-g">${AI.N.map((n,i)=>(i?'<span class="ai-ln"></span>':"")+`<button class="ai-nd${i===aiN?" on":""}" data-n="${i}" aria-pressed="${i===aiN}"><b>${n[0]}</b><span>${n[1]}</span></button>`).join("")}</div><p class="ai-dt">${q(nd[2])}</p>
+<figure class="ai-card ai-fig ai-vd"><video id="ai-vid" controls muted playsinline preload="metadata" aria-label="${q(AI.vd)}"><source src="images/llm/VideoDemostration.mp4" type="video/mp4"><a href="images/llm/VideoDemostration.mp4">${q(AI.vdf)}</a></video><figcaption>${q(AI.vd)}</figcaption></figure>
 <div class="ai-gr">${AI.K.map(k=>`<div class="ai-card"><h3>${q(k[0])}</h3><p>${q(k[1])}</p></div>`).join("")}</div></section>
 <section class="ai-s"><h2>${q(AI.r_t)}</h2><p>${q(AI.r_p)}</p><div class="ai-card">${AI.M.map(r=>`<div class="ai-mr"><span>${r[0]}</span><div class="ai-bar"><i style="width:${r[2]*100}%"></i></div><b>${fm(r[2],r[2]<.1?4:r[2]===1?2:3)}</b><small>${q(r[3])}, ${q(AI.w)} ${fm(r[1],2)}</small></div>`).join("")}<div class="ai-tot"><span>${q(AI.tot)}</span><span>${fm(AI.M.reduce((a,r)=>a+r[1]*r[2],0),4)}</span></div></div>
 <ul class="ai-ul" style="margin-top:1.4rem">${AI.rn.map(r=>`<li>${q(r)}</li>`).join("")}</ul></section>
@@ -96,7 +104,8 @@ ${AI.C.map((c,i)=>`<div class="ai-row"><div><code>${c[0]}</code><small>${q(c[1]?
 <section class="ai-s"><h2>${q(AI.f_t)}</h2><p>${q(AI.f_p)}</p><div class="ai-gr">${AI.F.map(h=>`<div class="ai-card"><h3>${q(h[0])}</h3><p>${q(h[1])}</p></div>`).join("")}</div></section>
 <section class="ai-s"><h2>${q(AI.n_t)}</h2><ul class="ai-ul">${AI.NX.map(x=>`<li>${q(x)}</li>`).join("")}</ul>
 <ul class="ai-chips" style="margin-top:1.6rem">${AI.stack.map(s=>`<li>${s}</li>`).join("")}</ul><p class="ai-note">${q(AI.soon)}</p></section>
-<div class="ai-foot"><a class="ai-btn o" href="#work">${q(AI.back)}</a><a class="ai-btn" href="#home">${q(AI.home)}</a></div>`;
+<div class="ai-foot"><a class="ai-btn" href="${AI.ghu}" target="_blank" rel="noopener">${q(AI.gh)} ↗</a><a class="ai-btn o" href="#work">${q(AI.back)}</a><a class="ai-btn o" href="#home">${q(AI.home)}</a></div>`;
+ if(vid)$("#ai-vid").replaceWith(vid);
 }
 $("#ai-body").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){const i=+b.dataset.s;aiS[i]={m:"n",n:"q",q:"m"}[aiS[i]];renderAI();$(`[data-s="${i}"]`).focus({preventScroll:true});return}
  const n=e.target.closest("[data-n]");if(n){aiN=+n.dataset.n;renderAI();$(`[data-n="${aiN}"]`).focus({preventScroll:true})}});
