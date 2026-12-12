@@ -73,6 +73,10 @@ body.aip .nav,body.aip footer{display:none}
 .ai-lg span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--c);box-shadow:0 0 8px var(--c);margin-right:.4rem}
 .ai-ul{padding-left:1.2rem;display:grid;gap:.55rem;max-width:66ch;color:#cdd6ff}
 .ai-ul li::marker{color:var(--cy)}
+/* Resultados por patología (barras compactas) */
+.ai-pt p{margin:0}
+.ai-pt .ai-dist{height:24px;margin:.3rem 0 .9rem}
+.ai-pm{color:var(--mu);font-size:.85rem;font-weight:400}
 .ai-foot{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:3.4rem}
 @media (max-width:900px){.ai-hero{grid-template-columns:1fr}}
 @media (max-width:760px){.ai-row{grid-template-columns:1fr}.ai-ln{display:none}.ai-mr{grid-template-columns:1fr 4.6rem}.ai-mr .ai-bar{grid-column:1/-1;order:3}.ai-mr small{grid-column:1/-1}}
